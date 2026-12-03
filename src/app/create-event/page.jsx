@@ -58,7 +58,8 @@ export default function CreateEventPage() {
     }));
 
   useEffect(() => {
-    setToday(new Date().toISOString().split("T")[0]);
+    const currentDate = new Date().toISOString().split("T")[0];
+    setToday(currentDate);
   }, []);
 
   const handleSubmit = async (event) => {
@@ -87,7 +88,7 @@ export default function CreateEventPage() {
       toast.error("Something went wrong!");
       console.log(error);
     }
-    console.log(form)
+    console.log(form);
   };
 
   return (
