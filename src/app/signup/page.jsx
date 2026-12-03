@@ -84,6 +84,23 @@ const SignUpPage = () => {
     }
   };
 
+  // Google Signup
+    const handleGoogleSignUp = async () => {
+      try {
+        const { error } = await authClient.signIn.social({
+          provider: "google",
+          callbackURL: "/",
+        });
+  
+        if (error) {
+          toast.error(error.message || "Google login failed!");
+        }
+      } catch (error) {
+        toast.error("Something went wrong!");
+        console.log(error);
+      }
+    };
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#F7F8F4] px-5 py-12">
 
@@ -172,6 +189,21 @@ const SignUpPage = () => {
           >
             {loading ? "Creating Account..." : "Create Account"}
           </Button>
+
+           {/* Google Login Button */}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleGoogleSignUp}
+                    className="h-12 w-full gap-1 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md"
+                  >
+                    <img
+                      src="https://www.google.com/favicon.ico"
+                      alt="Google"
+                      className="size-5"
+                    />
+                    Continue with Google
+                  </Button>
 
         </form>
 
