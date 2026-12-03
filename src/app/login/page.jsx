@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -53,7 +52,6 @@ const LoginPage = () => {
 
       router.push("/");
       router.refresh();
-
     } catch (error) {
       toast.error("Something went wrong!");
       console.log(error);
@@ -62,16 +60,29 @@ const LoginPage = () => {
     }
   };
 
+  // Google Login
+  const handleGoogleLogin = async () => {
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "Google login failed!");
+      }
+    } catch (error) {
+      toast.error("Something went wrong!");
+      console.log(error);
+    }
+  };
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#F7F8F4] px-5 py-12">
-
       <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-md md:p-9">
-
         {/* Heading */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-[#193D32]">
-            Welcome Back!
-          </h1>
+          <h1 className="text-3xl font-bold text-[#193D32]">Welcome Back!</h1>
 
           <p className="mt-2 text-sm text-gray-500">
             Login to your Survive account.
@@ -79,7 +90,6 @@ const LoginPage = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           {/* Email */}
           <div className="space-y-2">
             <Label htmlFor="email">Email Address</Label>
@@ -118,8 +128,21 @@ const LoginPage = () => {
           >
             {loading ? "Logging in..." : "Login"}
           </Button>
-
         </form>
+        {/* Google Login Button */}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={handleGoogleLogin}
+          className="h-12 w-full gap-3 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md"
+        >
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt="Google"
+            className="size-5"
+          />
+          Continue with Google
+        </Button>
 
         {/* Sign Up Link */}
         <p className="mt-6 text-center text-sm text-gray-500">
@@ -131,7 +154,6 @@ const LoginPage = () => {
             Sign Up
           </Link>
         </p>
-
       </div>
     </main>
   );

@@ -1,14 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu, X, Sprout, LogIn, Sun, Moon } from "lucide-react";
+import { useState, useEffect } from "react";
+
+import {
+  Menu,
+  X,
+  Sprout,
+  LogIn,
+  Sun,
+  Moon,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import useAuth from "@/hooks/useAuth";
+import ProfileDropdown from "@/components/shared/ProfileDropdown";
+
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+
+  const { user, isPending, isAuthenticated } = useAuth();
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -69,12 +84,17 @@ const Navbar = () => {
             {isDark ? <Sun size={19} /> : <Moon size={19} />}
           </Button>
 
-          <Link href="/login">
-            <Button className="tracking-[1px] rounded-full bg-[#176b45] px-6 text-white hover:bg-[#125536]">
-              <LogIn size={17} />
-              Login
-            </Button>
-          </Link>
+          {!isPending &&
+            (isAuthenticated ? (
+              <ProfileDropdown user={user} />
+            ) : (
+              <Link href="/login">
+                <Button className="tracking-[1px] rounded-full bg-[#176b45] px-6 text-white hover:bg-[#125536]">
+                  <LogIn size={17} />
+                  Login
+                </Button>
+              </Link>
+            ))}
         </div>
 
         {/* Mobile Menu Button */}
@@ -110,13 +130,75 @@ const Navbar = () => {
               Toggle Theme
             </button>
 
+            {/* Mobile Authentication */}
+            {!isPending &&
+              (isAuthenticated ? (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={user?.image || "/default-avatar.png"}
+                      alt="Profile"
+                      className="size-10 rounded-full object-cover"
+                    />
 
-            <Link href="/login" onClick={() => setIsOpen(false)}>
-              <Button className="tracking-[1px] w-full rounded-full bg-[#176b45] text-white hover:bg-[#125536]">
-                <LogIn size={17} />
-                Login
-              </Button>
-            </Link>
+                    <div>
+                      <p className="font-semibold text-[var(--foreground)]">
+                        {user?.name}
+                      </p>
+
+                      <p className="text-xs text-gray-500">{user?.email}</p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href="/create-event"
+                    onClick={() => setIsOpen(false)}
+                    className="block font-medium text-[var(--foreground)]"
+                  >
+                    Create Event
+                  </Link>
+
+                  <Link
+                    href="/manage-events"
+                    onClick={() => setIsOpen(false)}
+                    className="block font-medium text-[var(--foreground)]"
+                  >
+                    Manage Events
+                  </Link>
+
+                  <Link
+                    href="/joined-events"
+                    onClick={() => setIsOpen(false)}
+                    className="block font-medium text-[var(--foreground)]"
+                  >
+                    Joined Events
+                  </Link>
+
+                  <button
+                    onClick={async () => {
+                      const { error } = await authClient.signOut();
+
+                      if (error) {
+                        toast.error("Logout failed!");
+                        return;
+                      }
+
+                      toast.success("Logged out successfully!");
+                      setIsOpen(false);
+                    }}
+                    className="font-semibold text-red-600"
+                  >
+                    Logout
+                  </button>
+                </div>
+              ) : (
+                <Link href="/login" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full rounded-full bg-[#176b45] text-white hover:bg-[#125536]">
+                    <LogIn size={17} />
+                    Login
+                  </Button>
+                </Link>
+              ))}
           </div>
         </div>
       )}
