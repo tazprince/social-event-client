@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import useAuth from "@/hooks/useAuth";
 import {
   CalendarDays,
   MapPin,
@@ -48,8 +49,12 @@ const initialForm = {
 export default function CreateEventPage() {
   const [form, setForm] = useState(initialForm);
   const [today, setToday] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
+
+  // Get logged-in user
+  const { user, isPending, isAuthenticated } = useAuth();
 
   const update = (field, value) =>
     setForm((current) => ({
@@ -58,24 +63,67 @@ export default function CreateEventPage() {
     }));
 
   useEffect(() => {
-    const currentDate = new Date().toISOString().split("T")[0];
-    setToday(currentDate);
+    const tomorrow = new Date();
+
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const formattedDate = [
+      tomorrow.getFullYear(),
+      String(tomorrow.getMonth() + 1).padStart(2, "0"),
+      String(tomorrow.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    setToday(formattedDate);
   }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    // Wait until session loading finishes
+    if (isPending) return;
+
+    // Check user authentication
+    if (!isAuthenticated || !user?.email) {
+      toast.error("Please login first!");
+      router.push("/login");
+      return;
+    }
+
+    // Check event type
+    if (!form.eventType) {
+      toast.error("Please select an event type!");
+      return;
+    }
+
+    // Check event date
+    if (!form.eventDate || form.eventDate <= today) {
+      toast.error("Please select a future date!");
+      return;
+    }
+
+    if (loading) return;
+
+    setLoading(true);
+
     try {
+      // Add creator email with event information
+      const eventData = {
+        ...form,
+        createdBy: user.email,
+      };
+
       const res = await fetch("http://localhost:8000/create-event", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify(eventData),
       });
 
+      const data = await res.json();
+
       if (!res.ok) {
-        toast.error("Failed to create event!");
+        toast.error(data.message || "Failed to create event!");
         return;
       }
 
@@ -85,10 +133,11 @@ export default function CreateEventPage() {
 
       router.push("/upcoming-events");
     } catch (error) {
+      console.error(error);
       toast.error("Something went wrong!");
-      console.log(error);
+    } finally {
+      setLoading(false);
     }
-    console.log(form);
   };
 
   return (
@@ -270,10 +319,11 @@ export default function CreateEventPage() {
 
             <Button
               type="submit"
+              disabled={loading || isPending}
               className="h-12 rounded-lg bg-[#245C45] px-7 text-white hover:bg-[#193D32]"
             >
               <Send size={17} />
-              Create Event
+              {loading ? "Creating Event..." : "Create Event"}
             </Button>
           </div>
         </form>
