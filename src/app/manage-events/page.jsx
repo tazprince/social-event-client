@@ -163,10 +163,14 @@ const ManageEvents = () => {
                   </p>
 
                   {/* Edit and Delete Buttons */}
-                  <div className="mt-6 flex gap-3 border-t border-gray-100 pt-5">
-                    <EditEventForm event={event} />
+                  <div className="mt-6 grid grid-cols-2 gap-3 border-t border-gray-100 pt-5">
+                    <div className="w-full min-w-0">
+                      <EditEventForm event={event} />
+                    </div>
 
-                    <DeleteEventButton eventId={event._id} />
+                    <div className="w-full min-w-0">
+                      <DeleteEventButton eventId={event._id} />
+                    </div>
                   </div>
                 </div>
               </div>

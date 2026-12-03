@@ -68,7 +68,16 @@ const EditEventForm = ({ event }) => {
         body: JSON.stringify(form),
       });
 
-      const data = await res.json();
+      const responseText = await res.text();
+
+      let data = {};
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        console.error("Backend response is not JSON:", responseText);
+        throw new Error("Backend returned HTML instead of JSON");
+      }
 
       if (!res.ok) {
         toast.error(data.message || "Failed to update event");
@@ -79,8 +88,8 @@ const EditEventForm = ({ event }) => {
       setOpen(false);
       window.location.reload();
     } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong!");
+      console.error("Update Error:", error);
+      toast.error(error.message || "Something went wrong!");
     } finally {
       setLoading(false);
     }
@@ -89,10 +98,13 @@ const EditEventForm = ({ event }) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <span className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border border-[#245C45] px-4 py-2 text-sm font-medium text-[#245C45] transition hover:bg-[#245C45] hover:text-white">
-          <Pencil size={16} />
+        <Button
+          variant="outline"
+          className="w-full border-[#245C45] py-2.5 text-sm font-semibold text-[#245C45] hover:bg-[#245C45] hover:text-white"
+        >
+          <Pencil size={17} />
           Edit
-        </span>
+        </Button>
       </DialogTrigger>
 
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
