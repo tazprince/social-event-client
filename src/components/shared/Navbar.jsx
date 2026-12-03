@@ -51,7 +51,7 @@ const Navbar = () => {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[14px] font-semibold tracking-[1.5px] text-[var(--muted)] transition-colors hover:text-[#24945f]"
+              className="text-[14px] font-semibold tracking-[1.5px] text-[#425b4b] transition-colors hover:text-[#24945f]"
             >
               {link.name}
             </Link>
