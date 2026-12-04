@@ -110,7 +110,7 @@ const ManageEvents = () => {
             </h2>
 
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-500">
-              You haven't created any events yet. Start creating an event and
+              You haven&apos;t created any events yet. Start creating an event and
               make a positive difference in your community.
             </p>
 

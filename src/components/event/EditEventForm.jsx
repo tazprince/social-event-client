@@ -42,7 +42,7 @@ const EditEventForm = ({ event }) => {
     location: event.location || "",
     eventType: event.eventType || "",
     eventDate: event.eventDate
-      ? new Date(event.eventDate).toISOString().slice(0, 10)
+      ? new Date(event.eventDate).toLocaleDateString("en-CA")
       : "",
     image: event.image || "",
     description: event.description || "",
@@ -97,15 +97,16 @@ const EditEventForm = ({ event }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      
         <Button
           variant="outline"
           className="w-full border-[#245C45] py-2.5 text-sm font-semibold text-[#245C45] hover:bg-[#245C45] hover:text-white"
+           onClick={() => setOpen(true)}
         >
           <Pencil size={17} />
           Edit
         </Button>
-      </DialogTrigger>
+
 
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
