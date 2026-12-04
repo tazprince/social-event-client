@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,7 +9,9 @@ const UpcomingEvents = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const res = await fetch("http://localhost:8000/upcoming-events");
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/upcoming-events`,
+        );
 
         const data = await res.json();
 
@@ -19,7 +20,6 @@ const UpcomingEvents = () => {
         }
 
         setEvents(Array.isArray(data) ? data : data.events || []);
-
       } catch (error) {
         console.error(error);
       } finally {
@@ -41,7 +41,6 @@ const UpcomingEvents = () => {
   return (
     <main className="min-h-screen bg-background px-5 py-16 text-foreground transition-colors duration-300">
       <div className="mx-auto max-w-7xl">
-
         <div className="mb-10 text-center">
           <h1 className="text-4xl font-bold text-foreground">
             Upcoming Events
@@ -58,7 +57,6 @@ const UpcomingEvents = () => {
           </p>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-
             {events.map((event) => (
               <div
                 key={event._id}
@@ -71,7 +69,6 @@ const UpcomingEvents = () => {
                 />
 
                 <div className="p-5">
-
                   <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                     {event.eventType}
                   </span>
@@ -88,20 +85,17 @@ const UpcomingEvents = () => {
 
                   <button
                     onClick={() =>
-                      window.location.href = `/event/${event._id}`
+                      (window.location.href = `/event/${event._id}`)
                     }
                     className="mt-6 w-full rounded-lg bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
                   >
                     View Event
                   </button>
-
                 </div>
               </div>
             ))}
-
           </div>
         )}
-
       </div>
     </main>
   );

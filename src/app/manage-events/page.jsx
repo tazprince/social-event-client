@@ -35,7 +35,7 @@ const ManageEvents = () => {
       try {
         const token = await getTokenFromClient();
         const res = await fetch(
-          `http://localhost:8000/my-events?email=${user.email}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/my-events?email=${user.email}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

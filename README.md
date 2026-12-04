@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Survive
 
-## Getting Started
+## 🌐 Live Website
+[Visit Survive](https://your-live-site-url.com)
 
-First, run the development server:
+## 📌 About Survive
+Survive is an event management platform that helps users discover, create, and participate in various events. Users can easily manage their created events and keep track of the events they have joined through a simple and user-friendly interface.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **User Authentication:** Users can securely register and log in to their accounts.
+- **Create Events:** Authenticated users can create new events with relevant information.
+- **Explore Events:** Browse and discover upcoming events.
+- **Join Events:** Users can join events and participate in activities.
+- **My Events:** Manage events created by the logged-in user.
+- **Joined Events:** View all events joined by the user.
+- **Update & Delete Events:** Users can update or delete their own events.
+- **Responsive Design:** Fully responsive interface for desktop, tablet, and mobile devices.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠️ Technologies Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React.js
+- Tailwind CSS
+- DaisyUI
+- Node.js
+- Express.js
+- MongoDB
+- Better Auth
+- JWT
 
-## Learn More
+## 🚀 Run Locally
 
-To learn more about Next.js, take a look at the following resources:
+1. Clone the repository.
+2. Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Set up the required environment variables.
+4. Start the development server:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Visit `http://localhost:3000`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 Developer
+
+**Tazbir Khan Prince**

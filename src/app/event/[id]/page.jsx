@@ -29,7 +29,7 @@ const EventDetailsContent = () => {
     const fetchEvent = async () => {
       try {
         const token = await getTokenFromClient();
-        const res = await fetch(`http://localhost:8000/event/${id}`,{
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/event/${id}`,{
           headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -80,7 +80,7 @@ const EventDetailsContent = () => {
     if (!token) {
       throw new Error("Authentication token not found!");
     }
-      const res = await fetch("http://localhost:8000/join-event", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/join-event`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

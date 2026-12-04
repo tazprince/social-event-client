@@ -7,7 +7,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,7 +59,7 @@ const EditEventForm = ({ event }) => {
     setLoading(true);
 
     try {
-      const res = await fetch(`http://localhost:8000/events/${event._id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events/${event._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

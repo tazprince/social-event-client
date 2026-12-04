@@ -19,7 +19,7 @@ const RecentUpcomingEvents = () => {
     const fetchEvents = async () => {
       try {
         const res = await fetch(
-          "http://localhost:8000/recent-upcoming-events"
+          `${process.env.NEXT_PUBLIC_API_URL}/recent-upcoming-events`
         );
 
         const data = await res.json();

@@ -34,7 +34,7 @@ const JoinedEventsPage = () => {
           throw new Error("Authentication token not found!");
         }
         const res = await fetch(
-          `http://localhost:8000/joined-events?email=${user.email}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/joined-events?email=${user.email}`,
           {
             method: "GET",
             headers: {
