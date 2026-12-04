@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 
-import {
-  Menu,
-  X,
-  Sprout,
-  LogIn,
-  Sun,
-  Moon,
-} from "lucide-react";
+import { Menu, X, Sprout, LogIn, Sun, Moon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import useAuth from "@/hooks/useAuth";
@@ -21,7 +15,16 @@ import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
 
   const { user, isPending, isAuthenticated } = useAuth();
 
@@ -30,13 +33,13 @@ const Navbar = () => {
     { name: "Upcoming Events", href: "/upcoming-events" },
   ];
 
-  const toggleTheme = () => {
-    const nextTheme = !isDark;
-    setIsDark(nextTheme);
+  // const toggleTheme = () => {
+  //   const nextTheme = !isDark;
+  //   setIsDark(nextTheme);
 
-    document.documentElement.classList.toggle("dark", nextTheme);
-    localStorage.setItem("theme", nextTheme ? "dark" : "light");
-  };
+  //   document.documentElement.classList.toggle("dark", nextTheme);
+  //   localStorage.setItem("theme", nextTheme ? "dark" : "light");
+  // };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md">
@@ -80,8 +83,10 @@ const Navbar = () => {
             size="icon"
             onClick={toggleTheme}
             className="rounded-full"
+            aria-label="Toggle theme"
           >
-            {isDark ? <Sun size={19} /> : <Moon size={19} />}
+            {mounted &&
+              (theme === "dark" ? <Sun size={19} /> : <Moon size={19} />)}
           </Button>
 
           {!isPending &&
@@ -126,7 +131,8 @@ const Navbar = () => {
               onClick={toggleTheme}
               className="flex items-center gap-2 text-left font-semibold text-[var(--foreground)]"
             >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+              {mounted &&
+                (theme === "dark" ? <Sun size={18} /> : <Moon size={18} />)}
               Toggle Theme
             </button>
 

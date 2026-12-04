@@ -141,12 +141,13 @@ export default function CreateEventPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F7F8F4] px-5 py-12 md:px-8 md:py-20">
+    <main className="min-h-screen bg-background px-5 py-12 transition-colors duration-300 md:px-8 md:py-20">
       <div className="mx-auto max-w-4xl">
+
         {/* Back Button */}
         <Link
           href="/upcoming-events"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-green-700"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft size={17} />
           Back to Upcoming Events
@@ -154,16 +155,16 @@ export default function CreateEventPage() {
 
         {/* Heading */}
         <div className="mb-10">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
             <HeartHandshake size={17} />
             Make a Difference
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-[#193D32] md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Create an Event
           </h1>
 
-          <p className="mt-4 max-w-2xl leading-7 text-gray-500">
+          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
             Bring people together for a meaningful cause. Create an event,
             inspire your community, and make a positive impact on the world.
           </p>
@@ -172,19 +173,20 @@ export default function CreateEventPage() {
         {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-10"
+          className="rounded-2xl border border-border bg-card p-6 shadow-xl shadow-black/5 md:p-10"
         >
-          <div className="mb-8 border-b border-gray-100 pb-6">
-            <h2 className="text-xl font-bold text-[#193D32]">
+          <div className="mb-8 border-b border-border pb-6">
+            <h2 className="text-xl font-bold text-foreground">
               Event Information
             </h2>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-muted-foreground">
               Fill in the details below to publish your event.
             </p>
           </div>
 
           <div className="grid gap-6">
+
             {/* Event Title */}
             <div className="grid gap-2">
               <Label htmlFor="title">Event Title</Label>
@@ -196,6 +198,7 @@ export default function CreateEventPage() {
                 onChange={(event) => update("title", event.target.value)}
                 required
                 minLength={5}
+                className="h-11 bg-background"
               />
             </div>
 
@@ -207,7 +210,7 @@ export default function CreateEventPage() {
                 value={form.eventType}
                 onValueChange={(value) => update("eventType", value ?? "")}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="h-11 w-full bg-background">
                   <SelectValue placeholder="Select event type" />
                 </SelectTrigger>
 
@@ -228,13 +231,13 @@ export default function CreateEventPage() {
               <div className="relative">
                 <MapPin
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 />
 
                 <Input
                   id="location"
                   placeholder="e.g. Mirpur 10, Dhaka"
-                  className="pl-10"
+                  className="h-11 bg-background pl-10"
                   value={form.location}
                   onChange={(event) => update("location", event.target.value)}
                   required
@@ -249,21 +252,21 @@ export default function CreateEventPage() {
               <div className="relative">
                 <CalendarDays
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 />
 
                 <Input
                   id="eventDate"
                   type="date"
                   min={today}
-                  className="pl-10"
+                  className="h-11 bg-background pl-10"
                   value={form.eventDate}
                   onChange={(event) => update("eventDate", event.target.value)}
                   required
                 />
               </div>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-muted-foreground">
                 Select a future date for your event.
               </p>
             </div>
@@ -275,14 +278,14 @@ export default function CreateEventPage() {
               <div className="relative">
                 <ImagePlus
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 />
 
                 <Input
                   id="image"
                   type="url"
                   placeholder="https://example.com/event-image.jpg"
-                  className="pl-10"
+                  className="h-11 bg-background pl-10"
                   value={form.image}
                   onChange={(event) => update("image", event.target.value)}
                   required
@@ -297,7 +300,7 @@ export default function CreateEventPage() {
               <Textarea
                 id="description"
                 placeholder="Tell people what this event is about, what you plan to do, and how they can contribute..."
-                className="min-h-36 resize-y"
+                className="min-h-36 resize-y bg-background"
                 value={form.description}
                 onChange={(event) => update("description", event.target.value)}
                 required
@@ -307,11 +310,11 @@ export default function CreateEventPage() {
           </div>
 
           {/* Actions */}
-          <div className="mt-10 flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-6 sm:flex-row">
+          <div className="mt-10 flex flex-col-reverse justify-end gap-3 border-t border-border pt-6 sm:flex-row">
             <Button
               type="button"
               variant="outline"
-              className="h-12 rounded-lg px-6"
+              className="h-12 rounded-lg border-border px-6"
               onClick={() => setForm(initialForm)}
             >
               Clear Form
@@ -320,7 +323,7 @@ export default function CreateEventPage() {
             <Button
               type="submit"
               disabled={loading || isPending}
-              className="h-12 rounded-lg bg-[#245C45] px-7 text-white hover:bg-[#193D32]"
+              className="h-12 rounded-lg bg-primary px-7 font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
             >
               <Send size={17} />
               {loading ? "Creating Event..." : "Create Event"}
@@ -329,7 +332,7 @@ export default function CreateEventPage() {
         </form>
 
         {/* Bottom Message */}
-        <p className="mt-6 text-center text-sm text-gray-400">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Every small action can create a big change. Thank you for making a
           difference!
         </p>

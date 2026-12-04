@@ -1,3 +1,4 @@
+
 "use client";
 
 import useAuth from "@/hooks/useAuth";
@@ -18,6 +19,10 @@ const EventDetailsContent = () => {
   const [joining, setJoining] = useState(false);
 
   const router = useRouter();
+
+  // Check if the logged-in user created this event
+  const isOwnEvent =
+    event?.createdBy?.toLowerCase() === user?.email?.toLowerCase();
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -42,6 +47,7 @@ const EventDetailsContent = () => {
       fetchEvent();
     }
   }, [id]);
+
   const handleJoinEvent = async () => {
     if (isPending) return;
 
@@ -49,6 +55,12 @@ const EventDetailsContent = () => {
     if (!isAuthenticated || !user?.email) {
       toast.error("Please login first!");
       router.push("/login");
+      return;
+    }
+
+    // Prevent joining own event
+    if (isOwnEvent) {
+      toast.error("You cannot join your own event!");
       return;
     }
 
@@ -86,17 +98,23 @@ const EventDetailsContent = () => {
   };
 
   if (loading) {
-    return <p className="py-20 text-center">Loading event details...</p>;
+    return (
+      <p className="bg-background py-20 text-center text-foreground">
+        Loading event details...
+      </p>
+    );
   }
 
   if (!event) {
     return (
-      <div className="py-20 text-center">
-        <h2 className="text-2xl font-bold text-[#193D32]">Event Not Found!</h2>
+      <div className="bg-background py-20 text-center">
+        <h2 className="text-2xl font-bold text-foreground">
+          Event Not Found!
+        </h2>
 
         <Link
           href="/upcoming-events"
-          className="mt-5 inline-block text-green-700 underline"
+          className="mt-5 inline-block text-primary underline"
         >
           Back to Upcoming Events
         </Link>
@@ -105,17 +123,17 @@ const EventDetailsContent = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F8F4] px-5 py-12 md:py-16">
+    <main className="min-h-screen bg-background px-5 py-12 text-foreground transition-colors duration-300 md:py-16">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/upcoming-events"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-green-700"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary"
         >
           <ArrowLeft size={17} />
           Back to Upcoming Events
         </Link>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <img
             src={event.image}
             alt={event.title}
@@ -123,45 +141,49 @@ const EventDetailsContent = () => {
           />
 
           <div className="p-6 md:p-10">
-            <span className="rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+            <span className="rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
               {event.eventType}
             </span>
 
-            <h1 className="mt-5 text-3xl font-bold text-[#193D32] md:text-4xl">
+            <h1 className="mt-5 text-3xl font-bold text-card-foreground md:text-4xl">
               {event.title}
             </h1>
 
-            <div className="mt-6 flex flex-col gap-4 text-gray-500 sm:flex-row sm:gap-8">
+            <div className="mt-6 flex flex-col gap-4 text-muted-foreground sm:flex-row sm:gap-8">
               <p className="flex items-center gap-2">
-                <MapPin size={19} className="text-green-700" />
+                <MapPin size={19} className="text-primary" />
                 {event.location}
               </p>
 
               <p className="flex items-center gap-2">
-                <CalendarDays size={19} className="text-green-700" />
+                <CalendarDays size={19} className="text-primary" />
                 {event.eventDate}
               </p>
             </div>
 
-            <div className="my-8 border-t border-gray-100" />
+            <div className="my-8 border-t border-border" />
 
-            <h2 className="text-xl font-bold text-[#193D32]">
+            <h2 className="text-xl font-bold text-card-foreground">
               About This Event
             </h2>
 
-            <p className="mt-4 whitespace-pre-line leading-8 text-gray-600">
+            <p className="mt-4 whitespace-pre-line leading-8 text-muted-foreground">
               {event.description}
             </p>
 
-            <div className="mt-10 border-t border-gray-100 pt-7">
+            <div className="mt-10 border-t border-border pt-7">
               <button
                 onClick={handleJoinEvent}
-                disabled={joining || isPending}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#245C45] py-3.5 font-semibold text-white transition hover:bg-[#193D32] disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={joining || isPending || isOwnEvent}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3.5 font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Users size={19} />
 
-                {joining ? "Joining..." : "Join Event"}
+                {joining
+                  ? "Joining..."
+                  : isOwnEvent
+                    ? "Your Own Event"
+                    : "Join Event"}
               </button>
             </div>
           </div>
@@ -173,7 +195,13 @@ const EventDetailsContent = () => {
 
 const EventDetailsPage = () => {
   return (
-    <Suspense fallback={<p className="py-20 text-center">Loading event...</p>}>
+    <Suspense
+      fallback={
+        <p className="bg-background py-20 text-center text-foreground">
+          Loading event...
+        </p>
+      }
+    >
       <EventDetailsContent />
     </Suspense>
   );

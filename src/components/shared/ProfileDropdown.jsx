@@ -62,7 +62,7 @@ const ProfileDropdown = ({ user }) => {
       <div className="group relative">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 rounded-full border border-gray-200 p-1.5 transition hover:border-green-600"
+          className="flex items-center gap-2 rounded-full border border-border bg-card p-1.5 text-foreground shadow-sm transition-all duration-200 hover:border-primary"
         >
           <img
             src={user?.image || "/default-avatar.png"}
@@ -70,11 +70,16 @@ const ProfileDropdown = ({ user }) => {
             className="size-9 rounded-full object-cover"
           />
 
-          <ChevronDown size={16} />
+          <ChevronDown
+            size={16}
+            className={`mr-1 transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
         </button>
 
         {/* Hover Name */}
-        <span className="pointer-events-none absolute right-0 top-12 z-50 hidden whitespace-nowrap rounded-md bg-[#193D32] px-3 py-2 text-xs text-white shadow-md group-hover:block">
+        <span className="pointer-events-none absolute right-0 top-12 z-50 hidden whitespace-nowrap rounded-lg border border-border bg-popover px-3 py-2 text-xs font-medium text-popover-foreground shadow-lg group-hover:block">
           {user?.name}
         </span>
       </div>
@@ -87,16 +92,21 @@ const ProfileDropdown = ({ user }) => {
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
-            {/* User Information */}
-            <div className="border-b border-gray-100 px-4 py-4">
-              <p className="font-semibold text-gray-800">{user?.name}</p>
+          <div className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-xl shadow-black/10 animate-in fade-in-0 zoom-in-95 duration-150">
 
-              <p className="truncate text-xs text-gray-500">{user?.email}</p>
+            {/* User Information */}
+            <div className="border-b border-border px-4 py-4">
+              <p className="truncate font-semibold text-foreground">
+                {user?.name}
+              </p>
+
+              <p className="truncate text-xs text-muted-foreground">
+                {user?.email}
+              </p>
             </div>
 
             {/* Menu Items */}
-            <div className="p-2">
+            <div className="space-y-1 p-2">
               {menuItems.map((item) => {
                 const Icon = item.icon;
 
@@ -105,9 +115,12 @@ const ProfileDropdown = ({ user }) => {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 transition hover:bg-green-50 hover:text-green-700"
+                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground"
                   >
-                    <Icon size={18} />
+                    <Icon
+                      size={18}
+                      className="text-muted-foreground transition-colors group-hover:text-primary"
+                    />
                     {item.name}
                   </Link>
                 );
@@ -115,11 +128,11 @@ const ProfileDropdown = ({ user }) => {
             </div>
 
             {/* Logout */}
-            <div className="border-t border-gray-100 p-2">
+            <div className="border-t border-border p-2">
               <button
                 onClick={handleLogout}
                 disabled={loading}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-destructive transition-all duration-200 hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <LogOut size={18} />
                 {loading ? "Logging out..." : "Logout"}

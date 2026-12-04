@@ -78,13 +78,15 @@ const LoginPage = () => {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#F7F8F4] px-5 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-md md:p-9">
+    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-12 transition-colors duration-300">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-7 shadow-xl shadow-black/5 md:p-9">
         {/* Heading */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-[#193D32]">Welcome Back!</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            Welcome Back!
+          </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted-foreground">
             Login to your Survive account.
           </p>
         </div>
@@ -102,6 +104,7 @@ const LoginPage = () => {
               value={form.email}
               onChange={handleChange}
               required
+              className="h-11 bg-background"
             />
           </div>
 
@@ -117,6 +120,7 @@ const LoginPage = () => {
               value={form.password}
               onChange={handleChange}
               required
+              className="h-11 bg-background"
             />
           </div>
 
@@ -124,17 +128,18 @@ const LoginPage = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 w-full bg-[#176b45] text-white hover:bg-[#125536]"
+            className="h-11 w-full bg-primary font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:shadow-md"
           >
             {loading ? "Logging in..." : "Login"}
           </Button>
         </form>
+
         {/* Google Login Button */}
         <Button
           type="button"
           variant="outline"
           onClick={handleGoogleLogin}
-          className="h-12 w-full gap-3 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md"
+          className="mt-4 h-12 w-full gap-3 rounded-xl border-border bg-background text-sm font-semibold text-foreground shadow-sm transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-md"
         >
           <img
             src="https://www.google.com/favicon.ico"
@@ -145,11 +150,11 @@ const LoginPage = () => {
         </Button>
 
         {/* Sign Up Link */}
-        <p className="mt-6 text-center text-sm text-gray-500">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
             href="/signup"
-            className="font-semibold text-[#176b45] hover:underline"
+            className="font-semibold text-primary transition-colors hover:underline"
           >
             Sign Up
           </Link>

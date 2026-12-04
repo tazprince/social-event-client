@@ -1,9 +1,8 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -56,31 +55,32 @@
 }
 
 :root {
-  --background: #faf9f6;
-  --foreground: #172b22;
+ 
+  --background: #e8f0e5;
+  --foreground: #193126;
+  --card: #f2f6ee;
 
-  --card: #ffffff;
-  --card-foreground: #172b22;
+  --card-foreground: #193126;
 
-  --popover: #ffffff;
-  --popover-foreground: #172b22;
+  --popover: #f2f6ee;
+  --popover-foreground: #193126;
 
   --primary: #176b45;
   --primary-foreground: #ffffff;
 
-  --secondary: #e8f1e9;
-  --secondary-foreground: #176b45;
+  --secondary: #d8e7d6;
+  --secondary-foreground: #205c3d;
 
-  --muted: #f0f2ed;
-  --muted-foreground: #727d75;
+  --muted: #dfe9dc;
+  --muted-foreground: #607365;
 
-  --accent: #e8f1e9;
+  --accent: #d9e9d8;
   --accent-foreground: #176b45;
 
   --destructive: #dc2626;
 
-  --border: #e5e9e4;
-  --input: #e5e9e4;
+  --border: #cbdcc9;
+  --input: #cbdcc9;
   --ring: #176b45;
 
   --chart-1: #176b45;
@@ -91,19 +91,21 @@
 
   --radius: 0.625rem;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #172b22;
+  --sidebar: #e3eddf;
+  --sidebar-foreground: #193126;
   --sidebar-primary: #176b45;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8f1e9;
+  --sidebar-accent: #d5e5d2;
   --sidebar-accent-foreground: #176b45;
-  --sidebar-border: #e5e9e4;
+  --sidebar-border: #cbdcc9;
   --sidebar-ring: #176b45;
 }
 
 .dark {
-  --background: #101a15;
-  --foreground: #f2f5f1;
+  --background: #090f0b;
+  --foreground: #f0fdf4;
+
+  --border: #293a30;
 
   --card: #18251d;
   --card-foreground: #f2f5f1;
@@ -125,7 +127,6 @@
 
   --destructive: #f87171;
 
-  --border: #293a30;
   --input: #293a30;
   --ring: #48a878;
 
@@ -157,6 +158,9 @@
 
   body {
     @apply bg-background text-foreground;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   button,

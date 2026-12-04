@@ -50,8 +50,8 @@ const JoinedEventsPage = () => {
 
   if (isPending || loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#F7F8F4]">
-        <p className="text-lg font-medium text-[#245C45]">
+      <div className="flex min-h-[70vh] items-center justify-center bg-background transition-colors duration-300">
+        <p className="text-lg font-medium text-foreground">
           Loading your joined events...
         </p>
       </div>
@@ -59,24 +59,24 @@ const JoinedEventsPage = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F8F4] px-5 py-12 md:py-16">
+    <main className="min-h-screen bg-background px-5 py-12 text-foreground transition-colors duration-300 md:py-16">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10">
-          <span className="text-sm font-bold uppercase tracking-[2px] text-[#24945f]">
+          <span className="text-sm font-bold uppercase tracking-[2px] text-primary">
             Your Activities
           </span>
 
-          <h1 className="mt-3 text-3xl font-bold text-[#193D32] md:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold text-foreground md:text-4xl">
             My Joined Events
           </h1>
 
-          <p className="mt-3 max-w-xl leading-7 text-gray-500">
+          <p className="mt-3 max-w-xl leading-7 text-muted-foreground">
             Keep track of all the events you have joined and be part of
             something meaningful.
           </p>
 
-          <div className="mt-6 flex items-center gap-2 text-sm font-medium text-[#245C45]">
+          <div className="mt-6 flex items-center gap-2 text-sm font-medium text-primary">
             <Users size={18} />
             {events.length} Events Joined
           </div>
@@ -84,23 +84,23 @@ const JoinedEventsPage = () => {
 
         {/* Empty State */}
         {events.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white px-5 py-16 text-center shadow-sm">
-            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-green-50 text-[#245C45]">
+          <div className="rounded-2xl border border-border bg-card px-5 py-16 text-center shadow-sm transition-colors duration-300">
+            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary">
               <CalendarDays size={30} />
             </div>
 
-            <h2 className="mt-6 text-2xl font-bold text-[#193D32]">
+            <h2 className="mt-6 text-2xl font-bold text-card-foreground">
               No Joined Events Yet!
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md leading-7 text-gray-500">
-              You haven't joined any events yet. Explore upcoming events and
+            <p className="mx-auto mt-3 max-w-md leading-7 text-muted-foreground">
+              You haven&apos;t joined any events yet. Explore upcoming events and
               become part of a positive change.
             </p>
 
             <Link
               href="/upcoming-events"
-              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#245C45] px-6 py-3 font-semibold text-white transition hover:bg-[#193D32]"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               Explore Events
               <ArrowRight size={18} />
@@ -112,7 +112,7 @@ const JoinedEventsPage = () => {
             {events.map((event) => (
               <div
                 key={event._id}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -121,26 +121,26 @@ const JoinedEventsPage = () => {
                     className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
                   />
 
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#245C45] shadow-sm">
+                  <span className="absolute left-4 top-4 rounded-full border border-border bg-background/95 px-4 py-2 text-xs font-bold text-primary shadow-sm">
                     {event.eventType}
                   </span>
                 </div>
 
                 <div className="p-5">
-                  <h2 className="line-clamp-1 text-xl font-bold text-[#193D32]">
+                  <h2 className="line-clamp-1 text-xl font-bold text-card-foreground">
                     {event.title}
                   </h2>
 
-                  <div className="mt-4 space-y-3 text-sm text-gray-500">
+                  <div className="mt-4 space-y-3 text-sm text-muted-foreground">
                     <p className="flex items-center gap-2">
-                      <MapPin size={17} className="shrink-0 text-[#24945f]" />
+                      <MapPin size={17} className="shrink-0 text-primary" />
                       {event.location}
                     </p>
 
                     <p className="flex items-center gap-2">
                       <CalendarDays
                         size={17}
-                        className="shrink-0 text-[#24945f]"
+                        className="shrink-0 text-primary"
                       />
                       {event.eventDate}
                     </p>
@@ -148,7 +148,7 @@ const JoinedEventsPage = () => {
 
                   <Link
                     href={`/event/${event._id}`}
-                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#245C45] py-3 font-semibold text-white transition hover:bg-[#193D32]"
+                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
                   >
                     View Event
                     <ArrowRight size={17} />
