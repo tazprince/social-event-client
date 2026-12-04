@@ -1,7 +1,7 @@
 # Survive
 
 ## 🌐 Live Website
-[Visit Survive](https://your-live-site-url.com)
+[Visit Survive](https://social-event-client.vercel.app)
 
 ## 📌 About Survive
 Survive is an event management platform that helps users discover, create, and participate in various events. Users can easily manage their created events and keep track of the events they have joined through a simple and user-friendly interface.
