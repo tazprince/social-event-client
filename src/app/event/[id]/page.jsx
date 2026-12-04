@@ -8,6 +8,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { CalendarDays, MapPin, ArrowLeft, Users } from "lucide-react";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const EventDetailsContent = () => {
   const { id } = useParams();
@@ -27,7 +28,12 @@ const EventDetailsContent = () => {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/event/${id}`);
+        const token = await getTokenFromClient();
+        const res = await fetch(`http://localhost:8000/event/${id}`,{
+          headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        });
 
         const data = await res.json();
 
@@ -69,10 +75,16 @@ const EventDetailsContent = () => {
     setJoining(true);
 
     try {
+        // Get JWT token
+    const token = await getTokenFromClient();
+    if (!token) {
+      throw new Error("Authentication token not found!");
+    }
       const res = await fetch("http://localhost:8000/join-event", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           eventId: event._id,

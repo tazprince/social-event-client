@@ -26,6 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const eventTypes = [
   "Cleanup",
@@ -111,11 +112,13 @@ export default function CreateEventPage() {
         ...form,
         createdBy: user.email,
       };
+       const token = await getTokenFromClient();
 
       const res = await fetch("http://localhost:8000/create-event", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(eventData),
       });

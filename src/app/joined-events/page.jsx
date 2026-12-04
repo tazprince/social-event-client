@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { CalendarDays, MapPin, ArrowRight, Users } from "lucide-react";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const JoinedEventsPage = () => {
   const { user, isPending, isAuthenticated } = useAuth();
@@ -23,11 +24,23 @@ const JoinedEventsPage = () => {
       router.push("/login");
       return;
     }
-
+    
+    
     const fetchJoinedEvents = async () => {
       try {
+        const token = await getTokenFromClient();
+
+        if (!token) {
+          throw new Error("Authentication token not found!");
+        }
         const res = await fetch(
           `http://localhost:8000/joined-events?email=${user.email}`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
         );
 
         const data = await res.json();

@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -16,28 +16,32 @@ import toast from "react-hot-toast";
 const ProfileDropdown = ({ user }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const handleLogout = async () => {
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const { error } = await authClient.signOut();
+    const { error } = await authClient.signOut();
 
-      if (error) {
-        toast.error("Logout failed!");
-        return;
-      }
-
-      toast.success("Logged out successfully!");
-      setIsOpen(false);
-    } catch (error) {
-      toast.error("Something went wrong!");
-      console.log(error);
-    } finally {
-      setLoading(false);
+    if (error) {
+      toast.error("Logout failed!");
+      return;
     }
-  };
 
+    toast.success("Logged out successfully!");
+    setIsOpen(false);
+
+    router.push("/login");
+    router.refresh();
+
+  } catch (error) {
+    toast.error("Something went wrong!");
+    console.log(error);
+  } finally {
+    setLoading(false);
+  }
+};
   const menuItems = [
     {
       name: "Create Event",

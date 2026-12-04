@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,6 +14,7 @@ import {
 import useAuth from "@/hooks/useAuth";
 import EditEventForm from "@/components/event/EditEventForm";
 import DeleteEventButton from "@/components/event/DeleteEventButton";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const ManageEvents = () => {
   const { user, isPending, isAuthenticated } = useAuth();
@@ -33,8 +33,14 @@ const ManageEvents = () => {
 
     const fetchMyEvents = async () => {
       try {
+        const token = await getTokenFromClient();
         const res = await fetch(
           `http://localhost:8000/my-events?email=${user.email}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
         );
 
         const data = await res.json();
@@ -111,8 +117,8 @@ const ManageEvents = () => {
             </h2>
 
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-              You haven&apos;t created any events yet. Start creating an event and
-              make a positive difference in your community.
+              You haven&apos;t created any events yet. Start creating an event
+              and make a positive difference in your community.
             </p>
 
             <Link
@@ -156,10 +162,7 @@ const ManageEvents = () => {
                   </p>
 
                   <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                    <CalendarDays
-                      size={16}
-                      className="shrink-0 text-primary"
-                    />
+                    <CalendarDays size={16} className="shrink-0 text-primary" />
                     {new Date(event.eventDate).toLocaleDateString("en-GB")}
                   </p>
 
